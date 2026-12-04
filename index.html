@@ -16,21 +16,30 @@
     <center>
         <div class="container justify-content-center py-4 justify-content-evenly">
             <h1>Employee Management System</h1>
-            <div class="d-flex justify-content-center align-items-center min-vh-100 px-3">
+            <div class="d-flex justify-content-center align-items-center min-vh-100 px-3" >
                 <div class="bg-white rounded-3 p-4 shadow" style="max-width: 500px; width: 100%;">
-                    <div class="text-center fw-bold mb-3">Press enter</div>
-                    <div class="d-flex flex-column gap-2 align-items-start">
-                        <button type="button" class="btn btn-light">Employee login</button>
-                        <button type="button" class="btn btn-light">Administration login</button>
+                    <div class="text-center fw-bold mb-3"></div>
+                    <div class="d-flex flex-column gap-2 align-items-start" style="padding: 50px;">
+                        <button class="btn btn-primary btn-lg w-100" onclick="checkingID()">Employee login</button>
+                        <!-- <a href="indexEmp.html" >Employee login</a> -->
+                        <a href="indexAddmins.html" class="btn btn-primary btn-lg w-100">Administration login</a>
                     </div>
                 </div>
             </div>
 
     </center>
 
+    <dialog id="checkingId">
+        <label for=""></label>
+        <input type="text" placeholder="Enter the id number." name="" id="txtId">
+        <label for=""></label>
+        <input type="text" name="" placeholder="Enter the password." id="txtPassword">
+    </dialog>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
+        <script src="HomePage.js"></script>
 </body>
 
 </html>

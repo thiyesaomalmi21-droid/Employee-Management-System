@@ -29,3 +29,33 @@ async function SaveInfo() {
     console.log("Server response:", data);
 
 }
+let Name=document.getElementById("fullName")
+let Department=document.getElementById("departmentName")
+let Salary=document.getElementById("salary")
+let Designation=document.getElementById("designation")
+let Email=document.getElementById("email")
+let ContactNo=document.getElementById("ContactNumber")
+
+let employee={
+    name:Name,
+    dep:Department,
+    salary:Salary,
+    designation:Designation,
+    email:Email,
+    contact:ContactNo
+}
+const raw = "";
+
+const requestOptions = {
+  method: "POST",
+  body: raw,
+  redirect: "follow"
+};
+
+
+
+fetch("https://api.freeprojectapi.com/api/MiniProject/EmployeeApp/CreateNewEmployee", requestOptions)
+  .then((response) => response.json())
+  .then((result) => {
+    
+  });
