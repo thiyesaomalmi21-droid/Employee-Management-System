@@ -1,4 +1,3 @@
-const API_BASE = "http://127.0.0.1:5501/index.html";
 
 saveEmployees.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
@@ -8,54 +7,51 @@ saveEmployees.addEventListener("keydown", function (event) {
 
 async function SaveInfo() {
     console.log("Hello");
+   const fullName = document.getElementById("fullName").value.trim();
+    const departmentName = document.getElementById("departmentName").value.trim();
+    const salary = Number(document.getElementById("salary").value.trim());
+    const designation = document.getElementById("designation").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const contactNumber = document.getElementById("ContactNumber").value.trim();
 
-    const newEmployee = {
-        fullName: document.getElementById("fullName").value,
-        salary: Number(document.getElementById("salary").value),
-        email: document.getElementById("email").value
-    };
-    const response= await fetch(`${API_BASE}/api/EmployeeApp/CreateEmployee`, {
+    let employee = {
+        roleId: 0,
+        userName: email,
+        empCode: contactNumber,
+        empId: 0,
+        empName: fullName,
+        empEmailId: email,
+        departmentName: departmentName,
+        salary: salary,
+        designation: designation,
+        contactNo: contactNumber
+    }  
+    
+
+    const requestOptions = {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newEmployee)
-    })
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body:JSON.stringify(employee),
+        redirect: "follow"
+    };
 
-    if (!response.ok) {
-      console.log("Server returned status:", response.status);
-      return;
+
+
+    try {
+        const response = await fetch(
+            "https://api.freeprojectapi.com/api/MiniProject/EmployeeApp/CreateNewEmployee",
+            requestOptions
+        );
+        const result = await response.json();
+        console.log("API result:", result);
+    } catch (error) {
+        console.error("Error saving employee:", error);
     }
 
-    const data = await response.json();
-    console.log("Server response:", data);
 
-}
-let Name=document.getElementById("fullName")
-let Department=document.getElementById("departmentName")
-let Salary=document.getElementById("salary")
-let Designation=document.getElementById("designation")
-let Email=document.getElementById("email")
-let ContactNo=document.getElementById("ContactNumber")
-
-let employee={
-    name:Name,
-    dep:Department,
-    salary:Salary,
-    designation:Designation,
-    email:Email,
-    contact:ContactNo
-}
-const raw = "";
-
-const requestOptions = {
-  method: "POST",
-  body: raw,
-  redirect: "follow"
-};
 
 
 
-fetch("https://api.freeprojectapi.com/api/MiniProject/EmployeeApp/CreateNewEmployee", requestOptions)
-  .then((response) => response.json())
-  .then((result) => {
-    
-  });
+}
