@@ -1,0 +1,16 @@
+body {
+    background-color: #06067a; /* Dark blue background */
+    margin: 0;
+}
+
+h1 {
+    color: #ffffff; /* Bright text for readability */
+    text-align: center;
+}
+
+.login-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
