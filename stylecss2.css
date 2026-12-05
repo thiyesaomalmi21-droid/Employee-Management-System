@@ -4,3 +4,19 @@ body{
 h1{
     color: azure;
 }
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.employee-table th,
+.employee-table td {
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.employee-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}

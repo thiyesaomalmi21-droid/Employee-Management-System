@@ -13,63 +13,113 @@ async function SaveInfo() {
     const designation = document.getElementById("designation").value.trim();
     const email = document.getElementById("email").value.trim();
     const contactNumber = document.getElementById("ContactNumber").value.trim();
+    const gender = document.getElementById("gender").value.trim();
 
 
     const myHeaders = new Headers();
+    myHeaders.append("Accept", "application/json, text/plain, */*");
     myHeaders.append("Content-Type", "application/json");
 
+    
+
     const raw = JSON.stringify({
-        "roleId": 0,
-        "userName": fullName,
-        "empCode": "string",
-        "empId": 0,
-        "empName": "string",
-        "empEmailId": "string",
-        "empDesignationId": 0,
-        "empContactNo": contactNumber,
-        "empAltContactNo": "string",
-        "empPersonalEmailId": "string",
-        "empExpTotalYear": 0,
-        "empExpTotalMonth": 0,
-        "empCity": "string",
-        "empState": "string",
-        "empPinCode": "string",
-        "empAddress": "string",
-        "empPerCity": "string",
-        "empPerState": "string",
-        "empPerPinCode": "string",
-        "empPerAddress": "string",
+        "employeeId": 0,
+        "employeeName": fullName,
+        "contactNo": contactNumber,
+        "emailId": email,
+        "deptId": 1,
         "password": "string",
-        "erpEmployeeSkills": [
-            {
-                "empSkillId": 0,
-                "empId": 0,
-                "skill": "string",
-                "totalYearExp": 0,
-                "lastVersionUsed": "string"
-            }
-        ],
-        "ermEmpExperiences": [
-            {
-                "empExpId": 0,
-                "empId": 0,
-                "companyName": "string",
-                "startDate": "2026-01-01T09:00:00Z",
-                "endDate": "2026-01-01T09:00:00Z",
-                "designation": designation,
-                "projectsWorkedOn": "string"
-            }
-        ]
+        "gender": gender,
+        "role": designation
     });
 
     const requestOptions = {
-        method: "POST",
-        headers: myHeaders,
-        body: raw,
-        redirect: "follow"
-    };
+    method: "POST",
+    headers: myHeaders,
+    body: raw,
+    redirect: "follow"
+};
 
-    fetch("https://api.freeprojectapi.com/api/MiniProject/EmployeeApp/CreateNewEmployee", requestOptions)
-        .then((response) => response.text())
-        .then((result) => console.log(result));
+
+    try {
+        const response = await fetch(
+           "https://api.freeprojectapi.com/api/EmployeeLeave/CreateEmployee",
+            requestOptions
+        );
+
+        const result = await response.json();
+
+        console.log("API Response:", result);
+
+        if (response.ok && result.result === true) {
+            alert("Employee saved successfully!");
+        } else {
+            alert("Employee saving failed: " + result.message);
+        }
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Something went wrong!");
+    }
 }
+
+
+async function getEmp() {
+    try {
+        const response = await fetch(
+            "https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployees"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch employees: " + response.status);
+        }
+
+        const result = await response.json();
+
+        console.log("Employees API Response:", result);
+
+        const employees = Array.isArray(result) ? result : (result.data || []);
+
+        const tableBody = document.getElementById("employeeTableBody");
+        tableBody.innerHTML = "";
+
+        if (employees.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No employees found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        employees.forEach((emp) => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${emp.employeeId ?? ""}</td>
+                <td>${emp.employeeName ?? ""}</td>
+                <td>${emp.role ?? ""}</td>
+                <td>${emp.emailId ?? ""}</td>
+                <td>${emp.gender ?? ""}</td>
+                <td>${emp.contactNo ?? ""}</td>
+            `;
+
+            tableBody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Error fetching employees:", error);
+        alert("Unable to load employees!");
+    }
+}
+
+
+
+
+
+
+
+
+
