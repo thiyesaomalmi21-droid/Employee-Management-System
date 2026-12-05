@@ -115,7 +115,34 @@ async function getEmp() {
     }
 }
 
+function update(){
+    const myHeaders = new Headers();
+myHeaders.append("Accept", "application/json, text/plain, */*");
+myHeaders.append("Content-Type", "application/json");
 
+const raw = JSON.stringify({
+  "employeeId": 0,
+  "employeeName": "string",
+  "contactNo": "string",
+  "emailId": "string",
+  "deptId": 0,
+  "password": "string",
+  "gender": "string",
+  "role": "string"
+});
+
+const requestOptions = {
+  method: "PUT",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
+}
 
 
 
