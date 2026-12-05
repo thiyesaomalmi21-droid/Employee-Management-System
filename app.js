@@ -4,6 +4,7 @@ saveEmployees?.addEventListener("keydown", function (event) {
     }
 });
 
+
 async function SaveInfo() {
     console.log("Hello");
 
@@ -14,13 +15,14 @@ async function SaveInfo() {
     const email = document.getElementById("email").value.trim();
     const contactNumber = document.getElementById("ContactNumber").value.trim();
     const gender = document.getElementById("gender").value.trim();
+    const iD = Number(document.getElementById("empId").value.trim());
 
 
     const myHeaders = new Headers();
     myHeaders.append("Accept", "application/json, text/plain, */*");
     myHeaders.append("Content-Type", "application/json");
 
-    
+
 
     const raw = JSON.stringify({
         "employeeId": 0,
@@ -34,16 +36,16 @@ async function SaveInfo() {
     });
 
     const requestOptions = {
-    method: "POST",
-    headers: myHeaders,
-    body: raw,
-    redirect: "follow"
-};
+        method: "POST",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow"
+    };
 
 
     try {
         const response = await fetch(
-           "https://api.freeprojectapi.com/api/EmployeeLeave/CreateEmployee",
+            "https://api.freeprojectapi.com/api/EmployeeLeave/CreateEmployee",
             requestOptions
         );
 
@@ -115,35 +117,65 @@ async function getEmp() {
     }
 }
 
-function update(){
+function update() {
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const departmentName = document.getElementById("departmentName").value.trim();
+    const salary = Number(document.getElementById("salary").value.trim());
+    const designation = document.getElementById("designation").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const contactNumber = document.getElementById("ContactNumber").value.trim();
+    const gender = document.getElementById("gender").value.trim();
+    const iD = Number(document.getElementById("empId").value.trim());
+
     const myHeaders = new Headers();
-myHeaders.append("Accept", "application/json, text/plain, */*");
-myHeaders.append("Content-Type", "application/json");
+    myHeaders.append("Accept", "application/json, text/plain, */*");
+    myHeaders.append("Content-Type", "application/json");
 
-const raw = JSON.stringify({
-  "employeeId": 0,
-  "employeeName": "string",
-  "contactNo": "string",
-  "emailId": "string",
-  "deptId": 0,
-  "password": "string",
-  "gender": "string",
-  "role": "string"
-});
 
-const requestOptions = {
-  method: "PUT",
-  headers: myHeaders,
-  body: raw,
-  redirect: "follow"
-};
 
-fetch("https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee", requestOptions)
-  .then((response) => response.text())
-  .then((result) => console.log(result))
-  .catch((error) => console.error(error));
+    const raw = JSON.stringify({
+        "employeeId": iD,
+        "employeeName": fullName,
+        "contactNo": contactNumber,
+        "emailId": email,
+        "deptId": 1,
+        "password": "string",
+        "gender": "string",
+        "role": designation
+    });
+
+    const requestOptions = {
+        method: "PUT",
+        headers: myHeaders,
+        body: raw,
+        redirect: "follow"
+    };
+
+    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee", requestOptions)
+        .then((response) => response.text())
+        .then((result) => console.log(result))
+        .catch((error) => console.error(error));
+
+    getEmp();
 }
 
+function deleteEmp() {
+    const myHeaders = new Headers();
+    myHeaders.append("Accept", "application/json, text/plain, */*");
+
+    const requestOptions = {
+        method: "DELETE",
+        headers: myHeaders,
+        redirect: "follow"
+    };
+
+    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/DeleteEmployee", requestOptions)
+        .then((response) => response.text())
+        .then((result) => console.log(result))
+        .catch((error) => console.error(error));
+
+}
 
 
 
