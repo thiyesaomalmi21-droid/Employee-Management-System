@@ -1,3 +1,4 @@
+
 saveEmployees?.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
         SaveInfo();
@@ -44,10 +45,7 @@ async function SaveInfo() {
 
 
     try {
-        const response = await fetch(
-            "https://api.freeprojectapi.com/api/EmployeeLeave/CreateEmployee",
-            requestOptions
-        );
+        const response = await fetch(`${createEmpAPI}`, requestOptions);
 
         const result = await response.json();
 
@@ -68,9 +66,7 @@ async function SaveInfo() {
 
 async function getEmp() {
     try {
-        const response = await fetch(
-            "https://api.freeprojectapi.com/api/EmployeeLeave/GetEmployees"
-        );
+        const response = await fetch(`${getAllEmplAPI}`);
 
         if (!response.ok) {
             throw new Error("Failed to fetch employees: " + response.status);
@@ -152,7 +148,7 @@ function update() {
         redirect: "follow"
     };
 
-    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/UpdateEmployee", requestOptions)
+    fetch(`${updateEmpApi}`, requestOptions)
         .then((response) => response.text())
         .then((result) => console.log(result))
         .catch((error) => console.error(error));
@@ -160,7 +156,18 @@ function update() {
     getEmp();
 }
 
-function deleteEmp() {
+async function deleteEmp(idFromRow = null) {
+    const inputId = Number(document.getElementById("empId").value.trim());
+    const empId = idFromRow ?? inputId;
+
+    if (!empId) {
+        alert("Please select an employee or enter a valid Employee ID to delete.");
+        return;
+    }
+
+    const confirmed = confirm(`Are you sure you want to delete Employee ID ${empId}?`);
+    if (!confirmed) return;
+
     const myHeaders = new Headers();
     myHeaders.append("Accept", "application/json, text/plain, */*");
 
@@ -170,12 +177,29 @@ function deleteEmp() {
         redirect: "follow"
     };
 
-    fetch("https://api.freeprojectapi.com/api/EmployeeLeave/DeleteEmployee", requestOptions)
-        .then((response) => response.text())
-        .then((result) => console.log(result))
-        .catch((error) => console.error(error));
+    try {
+        const response = await fetch(`${deleteAPI}?id=${empId}`, requestOptions);
+        const result = await response.json();
+        const notDeleted =
+            typeof result.message === "string" &&
+            result.message.toLowerCase().includes("not delete");
 
+        console.log("Delete API Response:", result);
+
+        if (response.ok && result.result === true && !notDeleted) {
+            alert("Employee deleted successfully!");
+            document.getElementById("empId").value = "";
+            getEmp();
+        } else {
+            alert(result.message || "Employee could not be deleted.");
+        }
+    } catch (error) {
+        console.error("Error deleting employee:", error);
+        alert("Something went wrong while deleting the employee!");
+    }
 }
+
+
 
 
 
